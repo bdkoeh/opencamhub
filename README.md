@@ -23,7 +23,8 @@ pick in Zoom, Teams, Meet, OBS, Discord or your browser.
 - **Background blur**: [Robust Video Matting](https://github.com/PeterL1n/RobustVideoMatting) running
   on your GPU through DirectML (any DirectX 12 GPU, so NVIDIA, AMD and Intel). It takes about 7 ms
   a frame on an RTX-class card and keeps 1080p60.
-- **Background image**: In **Background**, select **Choose image** and pick a JPEG, PNG or BMP.
+- **Background image**: In **Background**, select **Choose image** and pick a JPEG, PNG, BMP or GIF.
+  Animated GIFs loop using their frame timings.
   OpenCamHub keeps a local copy and centre-crops it to fill the frame behind you. Use **Blur** or
   **Image** to switch effects, or turn the active effect off to show your room.
 - **Mirror** the image.

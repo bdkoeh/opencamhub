@@ -588,7 +588,7 @@ namespace
         wchar_t path[MAX_PATH] = {};
         OPENFILENAMEW ofn = { sizeof(ofn) };
         ofn.hwndOwner = g_wnd;
-        ofn.lpstrFilter = L"Background images (*.jpg, *.jpeg, *.png, *.bmp)\0*.jpg;*.jpeg;*.png;*.bmp\0";
+        ofn.lpstrFilter = L"Background images (*.jpg, *.jpeg, *.png, *.bmp, *.gif)\0*.jpg;*.jpeg;*.png;*.bmp;*.gif\0";
         ofn.lpstrFile = path;
         ofn.nMaxFile = MAX_PATH;
         ofn.Flags = OFN_FILEMUSTEXIST | OFN_PATHMUSTEXIST | OFN_NOCHANGEDIR;

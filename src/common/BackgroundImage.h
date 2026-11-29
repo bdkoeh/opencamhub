@@ -1,7 +1,9 @@
 #pragma once
 #include "../vcam/Lut.h"
 
-// A centre-cropped still, prepared once for the stream's dimensions and colour space.
+#include <wincodec.h>
+
+// Centre-cropped NV12 frames prepared off the camera thread.
 class BackgroundImage
 {
 public:
@@ -10,5 +12,11 @@ public:
                const uint8_t* alpha, UINT aw, UINT ah) const;
 private:
     UINT m_width = 0, m_height = 0;
-    std::vector<BYTE> m_pixels;
+    UINT m_cacheWidth = 0, m_cacheHeight = 0;
+    std::vector<std::vector<BYTE>> m_frames;
+    std::vector<ULONGLONG> m_frameEnds;
+    std::vector<UINT> m_columns;
+    ULONGLONG m_start = 0;
+    bool AddFrame(IWICImagingFactory* factory, IWICBitmapSource* frame, YuvFormat format);
+    bool LoadGif(IWICImagingFactory* factory, IWICBitmapDecoder* decoder, UINT count, YuvFormat format);
 };
